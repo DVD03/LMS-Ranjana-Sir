@@ -1,0 +1,1043 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light mode palette (60/30/10 SaaS rule) */
+  --bg-page: #F4F6FA;
+  --bg-surface: #FFFFFF;
+  --border-color: #E3E8F0;
+  --text-main: #0E1B2E;
+  --text-muted: #5D6B82;
+  --primary: #0B4F8A;
+  --primary-hover: #083B66;
+  --primary-soft: #E8F1FB;
+  --success: #0F7A4D;
+  --success-soft: #E2F5EC;
+  --warning: #9A5B00;
+  --warning-soft: #FFF1D6;
+  --danger: #C0392B;
+  --danger-soft: #FBE9E7;
+
+  /* Legacy aliases mapped to new tokens */
+  --primary-navy: #0B4F8A;
+  --primary-navy-hover: #083B66;
+  --accent-blue: #1B9AAA;
+  --soft-tint: #E8F1FB;
+  --app-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark theme tokens */
+html.dark {
+  --bg-page: #0A1220;
+  --bg-surface: #111C2E;
+  --border-color: #22314A;
+  --text-main: #E8EEF8;
+  --text-muted: #93A3BD;
+  --primary: #4DA3FF;
+  --primary-hover: #3b8fe0;
+  --primary-soft: #15263F;
+  --success: #4ADE9A;
+  --success-soft: #133326;
+  --warning: #FFC36B;
+  --warning-soft: #382a13;
+  --danger: #F87171;
+  --danger-soft: #381a1a;
+
+  /* Legacy aliases in dark mode */
+  --bg-primary: #0A1220;
+  --bg-secondary: #111C2E;
+  --bg-card: #111C2E;
+  --bg-hover: #1e2c42;
+  --primary-navy: #4DA3FF;
+  --primary-navy-hover: #3b8fe0;
+  --accent-blue: #3CC3D2;
+  --soft-tint: #15263F;
+  color-scheme: dark;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: var(--app-font);
+}
+
+body, button, input, select, textarea, optgroup, option {
+  font-family: var(--app-font) !important;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--app-font);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
+  background-color: #0A1220;
+  color: #E8EEF8;
+}
+
+img, svg {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ==========================================================================
+   GLOBAL DARK MODE STYLES FOR ADMIN & STUDENT PORTALS
+   ========================================================================== */
+
+/* Topbars in Dark Mode */
+html.dark .topbar,
+html.dark .student-topbar {
+  background: #0f172a !important;
+  border-bottom-color: #1e293b !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .topbar-search-input {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .topbar-search-input:focus {
+  background: #0f172a !important;
+  border-color: #38bdf8 !important;
+}
+
+html.dark .topbar-bell-btn {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .topbar-bell-btn:hover,
+html.dark .topbar-bell-btn.active {
+  background: #334155 !important;
+  border-color: #38bdf8 !important;
+  color: #38bdf8 !important;
+}
+
+html.dark .topbar-vertical-divider {
+  background: #334155 !important;
+}
+
+html.dark .topbar-profile-trigger:hover {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .profile-user-name {
+  color: #f8fafc !important;
+}
+
+html.dark .profile-user-role {
+  color: #94a3b8 !important;
+}
+
+html.dark .topbar-dropdown {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .dropdown-panel-header,
+html.dark .profile-dropdown-top {
+  background: #1e293b !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark .panel-title,
+html.dark .meta-name {
+  color: #f8fafc !important;
+}
+
+html.dark .notif-item {
+  border-bottom-color: #1e293b !important;
+}
+
+html.dark .notif-item:hover {
+  background: #1e293b !important;
+}
+
+html.dark .notif-item.unread {
+  background: rgba(3, 105, 161, 0.15) !important;
+}
+
+html.dark .notif-title {
+  color: #f8fafc !important;
+}
+
+html.dark .notif-desc {
+  color: #cbd5e1 !important;
+}
+
+html.dark .dropdown-panel-footer {
+  background: #1e293b !important;
+  border-top-color: #334155 !important;
+}
+
+html.dark .dropdown-action-btn {
+  color: #cbd5e1 !important;
+}
+
+html.dark .dropdown-action-btn:hover {
+  background: #1e293b !important;
+  color: #38bdf8 !important;
+}
+
+html.dark .dropdown-action-btn:hover svg {
+  stroke: #38bdf8 !important;
+}
+
+html.dark .dropdown-panel-divider {
+  background: #334155 !important;
+}
+
+/* Page Containers in Dark Mode */
+html.dark .admin-dashboard,
+html.dark .students-page,
+html.dark .classes-view-page,
+html.dark .employee-page,
+html.dark .subjects-page,
+html.dark .payment-page,
+html.dark .expenses-page,
+html.dark .income-page,
+html.dark .extra-income-page,
+html.dark .salary-page,
+html.dark .marks-page,
+html.dark .exam-page,
+html.dark .student-activities-page {
+  background: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .admin-content,
+html.dark .students-content,
+html.dark .classes-view-content {
+  background: #0b1120 !important;
+}
+
+/* Headers & Headings */
+html.dark .admin-header-row h1,
+html.dark .students-header h1,
+html.dark .classes-view-header h1,
+html.dark .section-title,
+html.dark .student-layout h1,
+html.dark .student-layout h2,
+html.dark .student-layout h3,
+html.dark .admin-dashboard h1,
+html.dark .admin-dashboard h2,
+html.dark .admin-dashboard h3,
+html.dark .admin-content h1,
+html.dark .admin-content h2,
+html.dark .admin-content h3 {
+  color: #f8fafc !important;
+}
+
+/* Cards & Containers in Dark Mode */
+html.dark .metric-card,
+html.dark .dashboard-card,
+html.dark .ongoing-class-card,
+html.dark .top-course-card,
+html.dark .students-table-container,
+html.dark .student-form-container,
+html.dark .card,
+html.dark .classes-table-container,
+html.dark .form-card {
+  background: #0f172a !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+/* Tables in Dark Mode */
+html.dark table {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html.dark thead th {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark tbody td {
+  border-bottom-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark tbody tr:hover {
+  background: #1e293b !important;
+}
+
+/* Tailwind brand utility overrides in Dark Mode */
+html.dark .text-brand-text {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-brand-muted {
+  color: #94a3b8 !important;
+}
+
+html.dark .bg-brand-soft {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+html.dark .border-brand-border {
+  border-color: #334155 !important;
+}
+
+/* White background cards in student portal & admin */
+html.dark .student-layout .bg-white,
+html.dark .student-portal .bg-white,
+html.dark .admin-dashboard .bg-white,
+html.dark .admin-content .bg-white,
+html.dark .admin-dashboard-container .bg-white {
+  background-color: #1e293b !important;
+  color: #f1f5f9 !important;
+}
+
+/* Student & Admin Headings */
+html.dark .student-layout h1,
+html.dark .student-layout h2,
+html.dark .student-layout h3,
+html.dark .student-layout h4,
+html.dark .student-layout h5,
+html.dark .student-layout h6,
+html.dark .student-portal h1,
+html.dark .student-portal h2,
+html.dark .student-portal h3,
+html.dark .student-portal h4,
+html.dark .student-portal h5,
+html.dark .student-portal h6,
+html.dark .admin-dashboard h1,
+html.dark .admin-dashboard h2,
+html.dark .admin-dashboard h3,
+html.dark .admin-dashboard h4,
+html.dark .admin-dashboard h5,
+html.dark .admin-dashboard h6,
+html.dark .admin-content h1,
+html.dark .admin-content h2,
+html.dark .admin-content h3,
+html.dark .admin-content h4,
+html.dark .admin-content h5,
+html.dark .admin-content h6 {
+  color: #f8fafc !important;
+}
+
+/* =========================================================
+   PUBLIC WEBSITE: LIGHT SKY BLUE & WHITE THEME + ANIMATIONS
+   ========================================================= */
+@keyframes divisionGlow {
+  0%, 100% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
+}
+
+.division-glow-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38BDF8, #0284C7, #38BDF8, transparent);
+  background-size: 200% 100%;
+  animation: divisionGlow 4s ease infinite;
+}
+
+.public-card-hover {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.public-card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 30px -10px rgba(2, 132, 199, 0.12), 0 8px 16px -6px rgba(2, 132, 199, 0.08);
+  border-color: #BAE6FD !important;
+}
+
+/* Ensure Public Educational Website is Always Bright, Sky Blue & White */
+.public-website {
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 12%, #F0F7FF 45%, #FFFFFF 75%, #F0F9FF 100%) !important;
+  color: #0F172A !important;
+}
+
+html.dark .public-website {
+  background: linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 12%, #F0F7FF 45%, #FFFFFF 75%, #F0F9FF 100%) !important;
+  color: #0F172A !important;
+}
+
+html.dark .public-website p {
+  color: #475569;
+}
+
+html.dark .public-website h1,
+html.dark .public-website h2,
+html.dark .public-website h3 {
+  color: #0F172A;
+}
+
+/* Public & Landing Page Feature Cards & Text High-Contrast Protection */
+.landing-page h1:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page h2:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page h3:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page h4:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page h5:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page h6:not(#home *):not(section#results *):not(.landing-stats-banner *):not(footer#contact *),
+.landing-page [class*="bg-[#F4F6FA]"] h4,
+.landing-page [class*="bg-[#F4F6FA]"] h5,
+.landing-page [class*="bg-white"] h3,
+.landing-page [class*="bg-white"] h4 {
+  color: #0E1B2E !important;
+}
+
+.landing-page [class*="bg-[#F4F6FA]"] p,
+.landing-page [class*="bg-white"] p,
+.landing-page #about p,
+.landing-page #subjects p,
+.landing-page #faculty p,
+.landing-page #news p,
+.landing-page #gallery p,
+.landing-page #testimonials p {
+  color: #5D6B82 !important;
+}
+
+/* Fix StatCard text hiding and contrast */
+.stat-card-icon-bubble {
+  background-color: var(--primary-soft, #E8F1FB) !important;
+  color: var(--primary, #0B4F8A) !important;
+}
+
+html.dark .stat-card-icon-bubble {
+  background-color: var(--primary-soft, #15263F) !important;
+  color: var(--primary, #4DA3FF) !important;
+}
+
+html.dark .group:hover {
+  border-color: var(--primary, #38bdf8) !important;
+}
+
+html.dark .stat-card,
+html.dark .stat-card * {
+  color: #f8fafc;
+}
+
+/* Fix Continue Learning and Upcoming Classes in Dark Mode */
+html.dark .truncate {
+  color: #f8fafc !important;
+}
+
+html.dark .uppercase.tracking-wider {
+  color: #38bdf8 !important;
+}
+
+/* Fix upcoming class list items in dark mode */
+html.dark .border-t {
+  border-top-color: #334155 !important;
+}
+
+html.dark .border-b {
+  border-bottom-color: #334155 !important;
+}
+
+/* Fix date badges on classes */
+html.dark .class-date-badge {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+}
+
+html.dark .class-badge-month {
+  color: #38bdf8 !important;
+}
+
+html.dark .class-badge-day {
+  color: #f8fafc !important;
+}
+
+/* Progress bar track in dark mode */
+html.dark .bg-gray-100,
+html.dark .bg-slate-100 {
+  background-color: #334155 !important;
+}
+
+/* Modal and dialogs in Dark Mode */
+html.dark .modal-content,
+html.dark .notification-modal,
+html.dark .confirm-modal {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+html.dark .modal-header,
+html.dark .modal-footer {
+  border-color: #334155 !important;
+}
+
+/* Admin Dashboard Specific Dark Mode Fixes */
+html.dark .admin-dashboard .metric-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+}
+
+html.dark .metric-card .metric-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .metric-card .metric-value {
+  color: #f8fafc !important;
+}
+
+html.dark .dashboard-metrics-section .metrics-section-title {
+  color: #f8fafc !important;
+}
+
+/* 4. Side-by-side Panels in Admin Dashboard */
+html.dark .dashboard-panel {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+  color: #f8fafc !important;
+}
+
+html.dark .dashboard-panel .panel-title {
+  color: #f8fafc !important;
+}
+
+html.dark .dashboard-panel .panel-subtitle {
+  color: #94a3b8 !important;
+}
+
+/* Donut chart inner circle */
+html.dark .top-courses-donut-inner {
+  background: #1e293b !important;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .donut-center-label {
+  color: #94a3b8 !important;
+}
+
+html.dark .donut-center-amount {
+  color: #f8fafc !important;
+}
+
+/* Top Courses Legend in Admin Dashboard */
+html.dark .top-course-legend-item {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .top-course-legend-item:hover {
+  background: #1a2234 !important;
+}
+
+html.dark .legend-course-name {
+  color: #f8fafc !important;
+}
+
+html.dark .legend-enrollment-count {
+  color: #94a3b8 !important;
+}
+
+/* Ongoing classes in Admin Dashboard */
+html.dark .ongoing-class-card {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+}
+
+html.dark .ongoing-class-card:hover {
+  background: #1a2234 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .ongoing-class-title {
+  color: #f8fafc !important;
+}
+
+html.dark .ongoing-class-category {
+  color: #38bdf8 !important;
+}
+
+html.dark .ongoing-class-meta-item {
+  color: #94a3b8 !important;
+}
+
+html.dark .ongoing-class-meta-item svg {
+  stroke: #94a3b8 !important;
+}
+
+/* Filter drawer in Admin Dashboard */
+html.dark .filter-section {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .filter-group label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .month-select {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .selected-month-info {
+  background: rgba(3, 105, 161, 0.25) !important;
+  border-color: #0284c7 !important;
+  color: #38bdf8 !important;
+}
+
+/* Admin Tables, Pagination & Action buttons */
+html.dark .table-container,
+html.dark .students-table-container,
+html.dark .classes-table-container {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+}
+
+html.dark .action-btn {
+  background: #0f172a !important;
+  border-color: #334155 !important;
+  color: #cbd5e1 !important;
+}
+
+html.dark .action-btn:hover {
+  background: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* Admin Form Sections */
+html.dark .form-section {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark .form-section-header h3 {
+  color: #f8fafc !important;
+}
+
+html.dark .form-group label {
+  color: #cbd5e1 !important;
+}
+
+html.dark .readonly-input {
+  background: #0f172a !important;
+  color: #94a3b8 !important;
+}
+
+/* Student & Admin Sidebar adjustments in dark mode */
+html.dark aside {
+  border-right-color: #1e293b !important;
+}
+
+html.dark .nav-item.active {
+  background: #1e293b !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .nav-item.active .nav-icon {
+  filter: brightness(0) invert(1) !important;
+  opacity: 1 !important;
+}
+
+/* Forms & Inputs in Dark Mode */
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background: #1e293b !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+html.dark input:focus,
+html.dark select:focus,
+html.dark textarea:focus {
+  border-color: #38bdf8 !important;
+  background: #0f172a !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Tables in Dark Mode */
+html.dark table {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+html.dark thead th {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-bottom-color: #334155 !important;
+}
+
+html.dark tbody td {
+  border-bottom-color: #1e293b !important;
+  color: #e2e8f0 !important;
+}
+
+html.dark tbody tr:hover {
+  background: #1e293b !important;
+}
+
+html.dark main {
+  background-color: #0b1120 !important;
+}
+
+/* ==========================================================================
+   GLOBAL RESPONSIVE HORIZONTAL SCROLLBAR SYSTEM FOR ALL TABLES
+   Ensures every table across all functions is horizontally scrollable 
+   at the bottom without breaking layout.
+   ========================================================================== */
+
+/* 1. All table containers have auto overflow-x, full width, and touch scrolling */
+.table-responsive,
+.table-responsive-wrapper,
+.student-table-responsive,
+.class-table-responsive,
+.classes-table-container,
+.employee-table-responsive,
+.exam-table-container,
+.payments-table-container,
+.finance-summary-table-wrapper,
+.marks-table-wrapper,
+.marks-table,
+.attempts-list,
+.attendance-list-container,
+.modal-table-wrap,
+[class*="-table-wrapper"],
+[class*="-table-container"],
+[class*="-table-responsive"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  overflow-y: visible;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+/* 2. Custom modern scrollbar styling for all table wrapper containers (Webkit) */
+.table-responsive::-webkit-scrollbar,
+.table-responsive-wrapper::-webkit-scrollbar,
+.student-table-responsive::-webkit-scrollbar,
+.class-table-responsive::-webkit-scrollbar,
+.classes-table-container::-webkit-scrollbar,
+.employee-table-responsive::-webkit-scrollbar,
+.exam-table-container::-webkit-scrollbar,
+.payments-table-container::-webkit-scrollbar,
+.finance-summary-table-wrapper::-webkit-scrollbar,
+.marks-table-wrapper::-webkit-scrollbar,
+.marks-table::-webkit-scrollbar,
+.attempts-list::-webkit-scrollbar,
+.attendance-list-container::-webkit-scrollbar,
+.modal-table-wrap::-webkit-scrollbar,
+[class*="-table-wrapper"]::-webkit-scrollbar,
+[class*="-table-container"]::-webkit-scrollbar,
+[class*="-table-responsive"]::-webkit-scrollbar {
+  height: 8px !important;
+  width: 8px !important;
+}
+
+.table-responsive::-webkit-scrollbar-track,
+.table-responsive-wrapper::-webkit-scrollbar-track,
+.student-table-responsive::-webkit-scrollbar-track,
+.class-table-responsive::-webkit-scrollbar-track,
+.classes-table-container::-webkit-scrollbar-track,
+.employee-table-responsive::-webkit-scrollbar-track,
+.exam-table-container::-webkit-scrollbar-track,
+.payments-table-container::-webkit-scrollbar-track,
+.finance-summary-table-wrapper::-webkit-scrollbar-track,
+.marks-table-wrapper::-webkit-scrollbar-track,
+.marks-table::-webkit-scrollbar-track,
+.attempts-list::-webkit-scrollbar-track,
+.attendance-list-container::-webkit-scrollbar-track,
+.modal-table-wrap::-webkit-scrollbar-track,
+[class*="-table-wrapper"]::-webkit-scrollbar-track,
+[class*="-table-container"]::-webkit-scrollbar-track,
+[class*="-table-responsive"]::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb,
+.table-responsive-wrapper::-webkit-scrollbar-thumb,
+.student-table-responsive::-webkit-scrollbar-thumb,
+.class-table-responsive::-webkit-scrollbar-thumb,
+.classes-table-container::-webkit-scrollbar-thumb,
+.employee-table-responsive::-webkit-scrollbar-thumb,
+.exam-table-container::-webkit-scrollbar-thumb,
+.payments-table-container::-webkit-scrollbar-thumb,
+.finance-summary-table-wrapper::-webkit-scrollbar-thumb,
+.marks-table-wrapper::-webkit-scrollbar-thumb,
+.marks-table::-webkit-scrollbar-thumb,
+.attempts-list::-webkit-scrollbar-thumb,
+.attendance-list-container::-webkit-scrollbar-thumb,
+.modal-table-wrap::-webkit-scrollbar-thumb,
+[class*="-table-wrapper"]::-webkit-scrollbar-thumb,
+[class*="-table-container"]::-webkit-scrollbar-thumb,
+[class*="-table-responsive"]::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover,
+.table-responsive-wrapper::-webkit-scrollbar-thumb:hover,
+.student-table-responsive::-webkit-scrollbar-thumb:hover,
+.class-table-responsive::-webkit-scrollbar-thumb:hover,
+.classes-table-container::-webkit-scrollbar-thumb:hover,
+.employee-table-responsive::-webkit-scrollbar-thumb:hover,
+.exam-table-container::-webkit-scrollbar-thumb:hover,
+.payments-table-container::-webkit-scrollbar-thumb:hover,
+.finance-summary-table-wrapper::-webkit-scrollbar-thumb:hover,
+.marks-table-wrapper::-webkit-scrollbar-thumb:hover,
+.marks-table::-webkit-scrollbar-thumb:hover,
+.attempts-list::-webkit-scrollbar-thumb:hover,
+.attendance-list-container::-webkit-scrollbar-thumb:hover,
+.modal-table-wrap::-webkit-scrollbar-thumb:hover,
+[class*="-table-wrapper"]::-webkit-scrollbar-thumb:hover,
+[class*="-table-container"]::-webkit-scrollbar-thumb:hover,
+[class*="-table-responsive"]::-webkit-scrollbar-thumb:hover {
+  background: #0369A1;
+}
+
+/* 3. Dark mode scrollbar theme */
+html.dark .table-responsive,
+html.dark .table-responsive-wrapper,
+html.dark .student-table-responsive,
+html.dark .class-table-responsive,
+html.dark .classes-table-container,
+html.dark .employee-table-responsive,
+html.dark .exam-table-container,
+html.dark .payments-table-container,
+html.dark .finance-summary-table-wrapper,
+html.dark .marks-table-wrapper,
+html.dark .marks-table,
+html.dark .attempts-list,
+html.dark .attendance-list-container,
+html.dark .modal-table-wrap,
+html.dark [class*="-table-wrapper"],
+html.dark [class*="-table-container"],
+html.dark [class*="-table-responsive"] {
+  scrollbar-color: #475569 #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-track,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-track,
+html.dark .student-table-responsive::-webkit-scrollbar-track,
+html.dark .class-table-responsive::-webkit-scrollbar-track,
+html.dark .classes-table-container::-webkit-scrollbar-track,
+html.dark .employee-table-responsive::-webkit-scrollbar-track,
+html.dark .exam-table-container::-webkit-scrollbar-track,
+html.dark .payments-table-container::-webkit-scrollbar-track,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-track,
+html.dark .marks-table-wrapper::-webkit-scrollbar-track,
+html.dark .marks-table::-webkit-scrollbar-track,
+html.dark .attempts-list::-webkit-scrollbar-track,
+html.dark .attendance-list-container::-webkit-scrollbar-track,
+html.dark .modal-table-wrap::-webkit-scrollbar-track,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-track,
+html.dark [class*="-table-container"]::-webkit-scrollbar-track,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-thumb,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-thumb,
+html.dark .student-table-responsive::-webkit-scrollbar-thumb,
+html.dark .class-table-responsive::-webkit-scrollbar-thumb,
+html.dark .classes-table-container::-webkit-scrollbar-thumb,
+html.dark .employee-table-responsive::-webkit-scrollbar-thumb,
+html.dark .exam-table-container::-webkit-scrollbar-thumb,
+html.dark .payments-table-container::-webkit-scrollbar-thumb,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-thumb,
+html.dark .marks-table-wrapper::-webkit-scrollbar-thumb,
+html.dark .marks-table::-webkit-scrollbar-thumb,
+html.dark .attempts-list::-webkit-scrollbar-thumb,
+html.dark .attendance-list-container::-webkit-scrollbar-thumb,
+html.dark .modal-table-wrap::-webkit-scrollbar-thumb,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-thumb,
+html.dark [class*="-table-container"]::-webkit-scrollbar-thumb,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #0f172a;
+}
+
+html.dark .table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .table-responsive-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .student-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .class-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .classes-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .employee-table-responsive::-webkit-scrollbar-thumb:hover,
+html.dark .exam-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .payments-table-container::-webkit-scrollbar-thumb:hover,
+html.dark .finance-summary-table-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .marks-table-wrapper::-webkit-scrollbar-thumb:hover,
+html.dark .marks-table::-webkit-scrollbar-thumb:hover,
+html.dark .attempts-list::-webkit-scrollbar-thumb:hover,
+html.dark .attendance-list-container::-webkit-scrollbar-thumb:hover,
+html.dark .modal-table-wrap::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-wrapper"]::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-container"]::-webkit-scrollbar-thumb:hover,
+html.dark [class*="-table-responsive"]::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* 4. Safety rule for direct parent containers of any table element (existing & future) */
+div:has(> table) {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 #f1f5f9;
+}
+
+html.dark div:has(> table) {
+  scrollbar-color: #475569 #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+div:has(> table)::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 9999px;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+  transition: background 0.2s ease;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-thumb {
+  background: #334155;
+  border: 2px solid #0f172a;
+}
+
+div:has(> table)::-webkit-scrollbar-thumb:hover {
+  background: #0369A1;
+}
+
+html.dark div:has(> table)::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* 5. Force minimum display widths on all data tables so they naturally overflow & scroll */
+.table-responsive > table,
+.table-responsive-wrapper > table,
+.student-table-responsive > table,
+.class-table-responsive > table,
+.classes-table-container > table,
+.employee-table-responsive > table,
+.exam-table-container > table,
+.payments-table-container > table,
+.marks-table-wrapper > table,
+.marks-table > table,
+.attempts-list > table,
+.attendance-list-container > table,
+.modal-table-wrap > table {
+  min-width: 880px !important;
+}
+
+/* For smaller summary tables */
+.finance-summary-table-wrapper > table {
+  min-width: 520px !important;
+}
+
+/* ==========================================================================
+   GLOBAL FORM CONTROLS & SELECT DROPDOWN OPTIONS THEME
+   ========================================================================== */
+select,
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--primary, #0B4F8A);
+}
+
+select:focus,
+.toolbar-filter-select:focus,
+.status-filter-select:focus,
+.leave-filter-select:focus,
+.filter-select-wrapper select:focus,
+.form-select:focus,
+.custom-select:focus {
+  border-color: var(--primary, #0B4F8A);
+  outline-color: var(--primary, #0B4F8A);
+  box-shadow: 0 0 0 3px var(--primary-soft, rgba(11, 79, 138, 0.15));
+}
+
+select option {
+  background-color: var(--card-bg, #ffffff);
+  color: var(--text-main, #0f172a);
+  padding: 8px 12px;
+}
+
+select option:checked {
+  background-color: var(--primary, #0B4F8A) !important;
+  background: var(--primary, #0B4F8A) linear-gradient(0deg, var(--primary, #0B4F8A) 0%, var(--primary, #0B4F8A) 100%) !important;
+  color: #ffffff !important;
+}
+
+select option:hover,
+select option:focus {
+  background-color: var(--primary-soft, #E8F1FB) !important;
+  color: var(--primary, #0B4F8A) !important;
+}
+
